@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-421-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco4212",
+  "ontologySha256": "9192111c094cfbe1a51edbec4c48c8821288958a87e4b837e0adcfa4abd1008b",
+  "ontologyMetadataSha256": "2cb36b57c4668ed61e8f9f04ffb21c0ca5f072fb3f6bb38565c51f7592e03c7e",
+  "sdkTreeSha256": "bcd95c2965bf67baa0473bcf181ff9e53a46575f4dee2855ac5616c6102c9928",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ec088e811e25fa5c18231a81684cbd55054da7e645a13516da7c2e4c9101885c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "dbeb2eb0d80a10b6e31f307d07ee6fc90ee4eb0943d511fb34f1f0f8ff101cc7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0a4413cef793a9dad6a8799713688e59db3f0dea1750d49371eea3e3778621a1"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "b05d27dfec36711ae533cebd4d45c27e14442f5328e08abb3d1b4794639692cd"
+    },
+    {
+      "path": "sdk/ontology/actions/openTableSession.ts",
+      "sha256": "17eb4695b18b9586d0f11ad662d3cd84474994144a579cacc508a1da55cfaa9e"
+    },
+    {
+      "path": "sdk/ontology/actions/recordChipEvent.ts",
+      "sha256": "8bbbfeb93432aedb3e6242289bc813b01dc2a437ec021b302149c06e5ec8deae"
+    },
+    {
+      "path": "sdk/ontology/actions/renderGovernanceVerdict.ts",
+      "sha256": "1c8265ff1f5c6f2a62e92d0e4bcc63dbd54965406a7f79a3ecacc688eb23ff87"
+    },
+    {
+      "path": "sdk/ontology/actions/runComplianceCheck.ts",
+      "sha256": "1553003d28432b396eac184406baa3683f31ff496cd47b004042a0b486d4d87b"
+    },
+    {
+      "path": "sdk/ontology/actions/settleWager.ts",
+      "sha256": "1483eb25d1af1c938ba1edfa17aa637110f5755a560bac43023ded449926ca52"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "14f3081784b56b23caee56ae5a5a0ebc906483fe83dc53d5386ce271f2852d83"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "87d83289437dc2a721d5bb186464b08542ea0cbdc3f46e8eb8a0832e54f7ab7a"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "6007e7c83642807458d45b8b094faa97f99d513218e16598a238b16bcbeea73c"
+    },
+    {
+      "path": "sdk/ontology/objects/ChipHandlingEvent.ts",
+      "sha256": "1746684517dc410d5020117fd7709f977f4a8144ed991e3df25edb69c105784d"
+    },
+    {
+      "path": "sdk/ontology/objects/GamingTableSession.ts",
+      "sha256": "a0d2d7c528eb53dbc9e21e517d92343d887a227011298441df69ad1ed32c8e10"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "884b0983e40f260b1c135a9ee28740e76dd943b659ca419747766120223f009e"
+    },
+    {
+      "path": "sdk/ontology/objects/ResponsibleGamingCheck.ts",
+      "sha256": "2b8f48ca774993e355cad469dd1c5d4d674d0439700288a981df8de97faea7a2"
+    },
+    {
+      "path": "sdk/ontology/objects/WagerRecord.ts",
+      "sha256": "127c8829a684dd0d2641a6a54bdcd068e21846e47a5cdc17d23b410f071a77a8"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
