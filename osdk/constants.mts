@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-4212" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-421-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.gamingtableoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco4212" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco4212" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Independent Gaming Table & Wagering Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISCO-08 4212 (Bookmakers, Croupiers and Related Gaming Workers) covering table sessions, wager records, chip handling, governance decisions, and responsible-gaming compliance." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/gaming-table-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-4212 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-4212: cloud-itonami-isco-4212" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco4212ToRepositoryAnchor",
+    "fromObject": "Isco4212SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco4212ToCanonicalParent",
+    "fromObject": "Isco4212SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-4212-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "GamingTableSession": "sessionId",
-  "WagerRecord": "wagerId",
-  "ChipHandlingEvent": "eventId",
-  "GovernanceDecision": "decisionId",
-  "ResponsibleGamingCheck": "checkId",
-  "AuditLedgerEntry": "entryId"
+  "Isco4212SchemeEntry": "schemeEntryId",
+  "Isco4212ConceptNode": "conceptNodeId",
+  "Isco4212CrosswalkEdge": "crosswalkEdgeId",
+  "Isco4212Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "open-table-session": {
-    "objectType": "GamingTableSession",
-    "primaryKey": "sessionId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco4212SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "settle-wager": {
-    "objectType": "WagerRecord",
-    "primaryKey": "wagerId"
+  "register-concept-node": {
+    "objectType": "Isco4212ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-chip-event": {
-    "objectType": "ChipHandlingEvent",
-    "primaryKey": "eventId"
-  },
-  "render-governance-verdict": {
-    "objectType": "GovernanceDecision",
-    "primaryKey": "decisionId"
-  },
-  "run-compliance-check": {
-    "objectType": "ResponsibleGamingCheck",
-    "primaryKey": "checkId"
-  },
-  "append-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco4212CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
