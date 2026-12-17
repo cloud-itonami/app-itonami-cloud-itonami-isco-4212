@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GamingTableSession } from './GamingTableSession.js';
+import type { Isco4212SchemeEntry } from './Isco4212SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ChipHandlingEvent {
+export namespace Isco4212Receipt {
   export type PropertyKeys =
-    | 'actionType'
-    | 'chipCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'eventId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'occurredAt'
-    | 'robotVerified'
-    | 'sessionId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentSession: $SingleLinkAccessor<GamingTableSession>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4212SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actionType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ChipCount'
-     */
-    readonly chipCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace ChipHandlingEvent {
     /**
      *   property status: active
      *
-     *   display name: 'EventId'
-     */
-    readonly eventId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace ChipHandlingEvent {
     /**
      *   property status: active
      *
-     *   display name: 'OccurredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly occurredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotVerified'
+     *   display name: 'ReceiptId'
      */
-    readonly robotVerified: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace ChipHandlingEvent {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ChipHandlingEvent, ChipHandlingEvent.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4212Receipt, Isco4212Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ChipHandlingEvent.Props = keyof ChipHandlingEvent.Props,
-  > = $Osdk.Instance<ChipHandlingEvent, OPTIONS, K>;
+    K extends keyof Isco4212Receipt.Props = keyof Isco4212Receipt.Props,
+  > = $Osdk.Instance<Isco4212Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ChipHandlingEvent.Props = keyof ChipHandlingEvent.Props,
+    K extends keyof Isco4212Receipt.Props = keyof Isco4212Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ChipHandlingEvent extends $ObjectTypeDefinition {
+export interface Isco4212Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ChipHandlingEvent';
-  primaryKeyApiName: 'eventId';
+  apiName: 'Isco4212Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ChipHandlingEvent.ObjectSet;
-    props: ChipHandlingEvent.Props;
-    linksType: ChipHandlingEvent.Links;
-    strictProps: ChipHandlingEvent.StrictProps;
-    requiredProps: 'eventId';
-    apiName: 'ChipHandlingEvent';
-    description: 'A discrete chip-handling action performed by the table-management robot, such as dealing, collecting, or paying out.';
-    displayName: 'Chip Handling Event';
+    objectSet: Isco4212Receipt.ObjectSet;
+    props: Isco4212Receipt.Props;
+    linksType: Isco4212Receipt.Links;
+    strictProps: Isco4212Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4212Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4212.';
+    displayName: 'ISCO-4212 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface ChipHandlingEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentSession: $ObjectMetadata.Link<GamingTableSession, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco4212SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'eventId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActionType'
+       *   display name: 'CanonicalTargetId'
        */
-      actionType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ChipCount'
-       */
-      chipCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface ChipHandlingEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventId'
-       */
-      eventId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface ChipHandlingEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OccurredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotVerified'
+       *   display name: 'ReceiptId'
        */
-      robotVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface ChipHandlingEvent extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ChipHandlingEvent';
+    rid: 'ri.Isco4212Receipt';
     status: 'ACTIVE';
-    titleProperty: 'eventId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ChipHandlingEvent = {
+export const Isco4212Receipt = {
   type: 'object',
-  apiName: 'ChipHandlingEvent',
+  apiName: 'Isco4212Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'eventId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ChipHandlingEvent',
+    rid: 'ri.Isco4212Receipt',
   },
-} satisfies ChipHandlingEvent & { internalDoNotUseMetadata: { rid: string } } as ChipHandlingEvent;
+} satisfies Isco4212Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4212Receipt;

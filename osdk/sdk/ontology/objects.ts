@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { ChipHandlingEvent } from './objects/ChipHandlingEvent.js';
-export { GamingTableSession } from './objects/GamingTableSession.js';
-export { GovernanceDecision } from './objects/GovernanceDecision.js';
-export { ResponsibleGamingCheck } from './objects/ResponsibleGamingCheck.js';
-export { WagerRecord } from './objects/WagerRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco4212ConceptNode } from './objects/Isco4212ConceptNode.js';
+export { Isco4212CrosswalkEdge } from './objects/Isco4212CrosswalkEdge.js';
+export { Isco4212Receipt } from './objects/Isco4212Receipt.js';
+export { Isco4212SchemeEntry } from './objects/Isco4212SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
